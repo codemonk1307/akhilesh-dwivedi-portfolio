@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akhilesh Dwivedi | Aircraft Maintenance Engineer & Python Developer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cream-bg': '#faf9f6',
+                        'cream-light': '#fff8f0',
+                        'accent-gold': '#c9a227',
+                        'accent-blue': '#2c5282',
+                        'text-dark': '#1a1a2e',
+                        'text-secondary': '#4a5568',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- SVG Gradient Definitions for Skill Circles -->
+    <svg style="position: absolute; width: 0; height: 0;">
+        <defs>
+            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#c9a227"/>
+                <stop offset="50%" style="stop-color:#e8d48b"/>
+                <stop offset="100%" style="stop-color:#c9a227"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Three.js Canvas Background -->
+    <canvas id="aviation-canvas"></canvas>
+
+    <!-- Particle Overlay -->
+    <div id="particles-js"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="loader-content text-center">
+            <div class="aircraft-loader mb-4">
+                <i class="fas fa-plane text-6xl animate-bounce"></i>
+            </div>
+            <div class="loading-text">
+                <span class="font-semibold tracking-widest">PREPARING FOR TAKEOFF</span>
+            </div>
+            <div class="loading-bar mt-4 w-64 h-1 rounded-full overflow-hidden">
+                <div class="loading-progress h-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-500 py-4">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between">
+                <a href="#home" class="nav-logo flex items-center gap-3">
+                    <div class="logo-icon w-12 h-12 rounded-xl flex items-center justify-center">
+                        <span class="text-xl font-bold">AD</span>
+                    </div>
+                    <span class="text-xl font-semibold hidden md:block">Akhilesh Dwivedi</span>
+                </a>
+
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#education" class="nav-link">Education</a>
+                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#achievements" class="nav-link">Achievements</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden absolute w-full backdrop-blur-lg mt-4 py-6">
+            <div class="flex flex-col items-center gap-4">
+                <a href="#home" class="mobile-nav-link">Home</a>
+                <a href="#about" class="mobile-nav-link">About</a>
+                <a href="#education" class="mobile-nav-link">Education</a>
+                <a href="#experience" class="mobile-nav-link">Experience</a>
+                <a href="#skills" class="mobile-nav-link">Skills</a>
+                <a href="#achievements" class="mobile-nav-link">Achievements</a>
+                <a href="#contact" class="mobile-nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative pt-20">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="badge inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6">
+                        <span class="w-2 h-2 rounded-full animate-pulse"></span>
+                        <span class="text-sm font-medium">Available for Opportunities</span>
+                    </div>
+
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                        <span>Hi, I'm</span><br>
+                        <span class="gradient-text">Akhilesh</span><br>
+                        <span>Dwivedi</span>
+                    </h1>
+
+                    <div class="typing-container mb-6">
+                        <span class="text-xl md:text-2xl">I'm a </span>
+                        <span id="typed-text" class="text-xl md:text-2xl"></span>
+                        <span class="cursor">|</span>
+                    </div>
+
+                    <p class="text-lg mb-8 max-w-xl leading-relaxed">
+                        Dual-qualified Aircraft Maintenance Engineering trainee with a passion for aviation excellence and Python development.
+                        Transforming complex technical concepts into accessible learning experiences.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-10">
+                        <a href="#contact" class="btn-primary">
+                            <span>Get In Touch</span>
+                            <i class="fas fa-paper-plane ml-2"></i>
+                        </a>
+                        <a href="#about" class="btn-secondary">
+                            <span>Learn More</span>
+                            <i class="fas fa-arrow-down ml-2"></i>
+                        </a>
+                    </div>
+
+                    <div class="social-links flex gap-4">
+                        <a href="https://www.instagram.com/dakhii26?igsh=YXJyN2k4YW96anQ=" target="_blank" class="social-icon" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://dakhii26programer.blogspot.com/?m=1" target="_blank" class="social-icon" title="Blog">
+                            <i class="fab fa-blogger-b"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/akhilesh-dwivedi-559873310/" target="_blank" class="social-icon" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="mailto:akhileshdwvd26@gmail.com" class="social-icon" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image-container" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="profile-card">
+                        <!-- Morphing Blob Shadow Layers -->
+                        <div class="morphing-layer-1"></div>
+                        <div class="morphing-layer-2"></div>
+                        <div class="morphing-layer-3"></div>
+                        <div class="profile-image-wrapper">
+                            <img src="akhilesh-image-pportfolio.jpeg" alt="Akhilesh Dwivedi" class="profile-image">
+                        </div>
+                        <div class="floating-badges">
+                            <div class="badge-item badge-1" data-aos="zoom-in" data-aos-delay="600">
+                                <i class="fas fa-plane"></i>
+                                <span>AME Trainee</span>
+                            </div>
+                            <div class="badge-item badge-2" data-aos="zoom-in" data-aos-delay="800">
+                                <i class="fab fa-python"></i>
+                                <span>Python Dev</span>
+                            </div>
+                            <div class="badge-item badge-3" data-aos="zoom-in" data-aos-delay="1000">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>87.28% CGPA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator absolute bottom-10 left-1/2 transform -translate-x-1/2">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span class="text-sm mt-2 block">Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="section-bg-pattern"></div>
+        <div class="container mx-auto px-6">
+            <div class="section-header text-center mb-16" data-aos="fade-up">
+                <span class="section-tag">Get To Know</span>
+                <h2 class="section-title">About Me</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="about-visual" data-aos="fade-right">
+                    <div class="about-card-stack">
+                        <div class="about-main-card">
+                            <div class="card-content">
+                                <div class="stat-grid">
+                                    <div class="stat-item">
+                                        <span class="stat-number" data-count="87.28">0</span>
+                                        <span class="stat-suffix">%</span>
+                                        <span class="stat-label">CGPA</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-number" data-count="1">0</span>
+                                        <span class="stat-suffix">+</span>
+                                        <span class="stat-label">Year Training</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-number" data-count="3">0</span>
+                                        <span class="stat-suffix"></span>
+                                        <span class="stat-label">Sports Medals</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-number" data-count="4">0</span>
+                                        <span class="stat-suffix">+</span>
+                                        <span class="stat-label">Aircraft Types</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-plane">
+                            <i class="fas fa-plane-departure text-4xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-content" data-aos="fade-left">
+                    <h3 class="text-3xl font-bold mb-6">
+                        Precision Engineering Meets <span>Creative Problem-Solving</span>
+                    </h3>
+
+                    <p class="mb-6 leading-relaxed">
+                        As a dual-qualified Aircraft Maintenance Engineering trainee at the prestigious Indira Gandhi Rashtriya Uran Akademi,
+                        I bring together rigorous engineering discipline with creative expression. My journey combines the meticulous attention
+                        to detail required in aviation maintenance with the logical thinking skills honed through Python programming.
+                    </p>
+
+                    <p class="mb-8 leading-relaxed">
+                        Beyond the technical realm, I find balance through Indian classical percussion, where rhythm and precision
+                        mirror the same focus I bring to aircraft systems. This unique blend of interests has shaped me into a
+                        well-rounded professional capable of translating complex concepts into accessible formats.
+                    </p>
+
+                    <div class="about-highlights grid grid-cols-2 gap-4 mb-8">
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>DGCA Licensed AME Training</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Published Python Educator</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>93.75% in Recent Semester</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Multi-Aircraft Experience</span>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn-primary">
+                        <span>Let's Connect</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="section-header text-center mb-16" data-aos="fade-up">
+                <span class="section-tag">Academic Journey</span>
+                <h2 class="section-title">Education</h2>
+            </div>
+
+            <div class="education-grid">
+                <!-- Card 1 - AME Program & Grades -->
+                <div class="edu-card-compact" data-aos="fade-up" data-aos-delay="100">
+                    <div class="exp-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="exp-title">AME – Category B1.2</h3>
+                    <span class="exp-type">B.Sc Aircraft Maintenance Engineering</span>
+                    <span class="edu-badge-inline">Aug 2024 – Present</span>
+
+                    <ul class="exp-list">
+                        <li>
+                            <i class="fas fa-university"></i>
+                            <span>Indira Gandhi Rashtriya Uran Akademi (CAR-147B)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-certificate"></i>
+                            <span>DGCA Approval: IND.147B.0000000236</span>
+                        </li>
+                    </ul>
+
+                    <div class="grades-compact">
+                        <div class="grade-row">
+                            <span>Sem 1</span>
+                            <span class="grade-value">80.8%</span>
+                        </div>
+                        <div class="grade-row">
+                            <span>Sem 2</span>
+                            <span class="grade-value">93.75%</span>
+                        </div>
+                        <div class="grade-row highlight">
+                            <span>CGPA</span>
+                            <span class="grade-value golden">87.28%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 - Aircraft Training -->
+                <div class="edu-card-compact" data-aos="fade-up" data-aos-delay="200">
+                    <div class="exp-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="exp-title">Hands-On Aircraft Training</h3>
+                    <span class="exp-type">IGRUA | Practical Experience</span>
+                    <span class="edu-badge-inline">Currently Training</span>
+
+                    <ul class="exp-list">
+                        <li>
+                            <i class="fas fa-plane-departure"></i>
+                            <span>Trinidad TB20 GT (Lycoming IO-540)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-plane-departure"></i>
+                            <span>Diamond DA40/DA42 (IO-360M1A/LIO-360M1A)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-plane-departure"></i>
+                            <span>King Air C90A (Twin P&W PT6-21 Turboprops)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-tools"></i>
+                            <span>Reciprocating & turboprop powerplant systems</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="section-header text-center mb-16" data-aos="fade-up">
+                <span class="section-tag">What I Do</span>
+                <h2 class="section-title">Experience</h2>
+            </div>
+
+            <div class="experience-grid">
+                <div class="exp-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="exp-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3 class="exp-title">Technical Content Creator & Python Educator</h3>
+                    <span class="exp-type">Self-Employed | Digital Publishing</span>
+
+                    <ul class="exp-list">
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <span>Authored and published structured Python tutorials targeting beginner-to-intermediate programmers</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <span>Managed end-to-end content lifecycle: research, writing, optimization, and reader engagement</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <span>Developed technical literacy resources translating complex concepts into actionable frameworks</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <span>Built consistent publishing cadence while maintaining quality standards</span>
+                        </li>
+                    </ul>
+
+                    <a href="https://dakhii26programer.blogspot.com/?m=1" target="_blank" class="exp-link">
+                        <span>Visit My Blog</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <div class="exp-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="exp-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="exp-title">AME Trainee</h3>
+                    <span class="exp-type">IGRUA | Aviation Training</span>
+
+                    <ul class="exp-list">
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <span>Aircraft systems analysis and maintenance documentation protocols</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <span>Safety compliance and mechanical troubleshooting under certified supervision</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <span>1+ year structured training with reciprocating and turboprop powerplants</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right"></i>
+                            <span>Pre-flight & post-flight inspection protocols execution</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section with Circular Meters -->
+    <section id="skills" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="section-header text-center mb-16" data-aos="fade-up">
+                <span class="section-tag">Expertise</span>
+                <h2 class="section-title">Technical Skills</h2>
+            </div>
+
+            <div class="skills-container">
+                <!-- Aviation Engineering Skills -->
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <h3>Aviation Engineering</h3>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="85">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 85"/>
+                                </svg>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <span class="skill-name">Aircraft Systems</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="90">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 90"/>
+                                </svg>
+                                <span class="skill-percentage">90%</span>
+                            </div>
+                            <span class="skill-name">Maintenance Docs</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="88">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 88"/>
+                                </svg>
+                                <span class="skill-percentage">88%</span>
+                            </div>
+                            <span class="skill-name">DGCA Compliance</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="85">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 85"/>
+                                </svg>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <span class="skill-name">Safety Systems</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="82">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 82"/>
+                                </svg>
+                                <span class="skill-percentage">82%</span>
+                            </div>
+                            <span class="skill-name">Troubleshooting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programming Skills -->
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Programming & Development</h3>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="90">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 90"/>
+                                </svg>
+                                <span class="skill-percentage">90%</span>
+                            </div>
+                            <span class="skill-name">Python</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="85">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 85"/>
+                                </svg>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <span class="skill-name">DSA</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="88">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 88"/>
+                                </svg>
+                                <span class="skill-percentage">88%</span>
+                            </div>
+                            <span class="skill-name">Problem Solving</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="92">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 92"/>
+                                </svg>
+                                <span class="skill-percentage">92%</span>
+                            </div>
+                            <span class="skill-name">Tech Docs</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="80">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 80"/>
+                                </svg>
+                                <span class="skill-percentage">80%</span>
+                            </div>
+                            <span class="skill-name">Debugging</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Content Skills -->
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <h3>Digital Content & Publishing</h3>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="92">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 92"/>
+                                </svg>
+                                <span class="skill-percentage">92%</span>
+                            </div>
+                            <span class="skill-name">Tech Writing</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="85">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 85"/>
+                                </svg>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <span class="skill-name">Content Strategy</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="80">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 80"/>
+                                </svg>
+                                <span class="skill-percentage">80%</span>
+                            </div>
+                            <span class="skill-name">SEO</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-circle" data-skill="95">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="skill-circle-bg" cx="50" cy="50" r="40"/>
+                                    <circle class="skill-circle-progress" cx="50" cy="50" r="40" style="--skill-level: 95"/>
+                                </svg>
+                                <span class="skill-percentage">95%</span>
+                            </div>
+                            <span class="skill-name">Simplification</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Skills -->
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="400">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>Professional Skills</h3>
+                    </div>
+                    <div class="soft-skills-grid">
+                        <span class="soft-skill">Precision-Driven Execution</span>
+                        <span class="soft-skill">High Adaptability</span>
+                        <span class="soft-skill">Technical Communication</span>
+                        <span class="soft-skill">Analytical Thinking</span>
+                        <span class="soft-skill">Self-Directed Learning</span>
+                        <span class="soft-skill">Time Management</span>
+                        <span class="soft-skill">Team Collaboration</span>
+                        <span class="soft-skill">Attention to Detail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="section-header text-center mb-16" data-aos="fade-up">
+                <span class="section-tag">Recognition</span>
+                <h2 class="section-title">Achievements & Interests</h2>
+            </div>
+
+            <div class="achievements-grid">
+                <!-- Sports Achievement -->
+                <div class="achievement-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="achievement-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h3>3× Sports Medal Recipient</h3>
+                        <p>Competitive performance across school/college athletics demonstrating discipline, consistency, and performance under pressure.</p>
+                    </div>
+                    <div class="achievement-glow"></div>
+                </div>
+
+                <!-- Academic Excellence -->
+                <div class="achievement-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="achievement-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h3>Academic Excellence</h3>
+                        <p>Consistent upward trajectory with 93.75% in Semester 2, demonstrating dedication to continuous improvement.</p>
+                    </div>
+                    <div class="achievement-glow"></div>
+                </div>
+
+                <!-- Indian Classical Music -->
+                <div class="achievement-card special" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="achievement-icon">
+                        <i class="fas fa-drum"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h3>Indian Classical Percussionist</h3>
+                        <p>Accomplished Tabla and Dholak player — maintaining cognitive sharpness and rhythm-driven focus through regular practice, balancing technical precision with creative expression.</p>
+                    </div>
+                    <div class="achievement-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="section-header text-center mb-16" data-aos="fade-up">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Contact Me</h2>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6">Let's Connect</h3>
+                    <p class="mb-8">
+                        Whether you have questions about aircraft maintenance, Python programming, or just want to say hello,
+                        I'd love to hear from you. Let's build something amazing together!
+                    </p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <span class="label">Email</span>
+                                <a href="mailto:akhileshdwvd26@gmail.com">akhileshdwvd26@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="contact-text">
+                                <span class="label">Institution</span>
+                                <span>Indira Gandhi Rashtriya Uran Akademi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-social mt-10">
+                        <h4 class="text-lg font-semibold mb-4">Follow Me</h4>
+                        <div class="social-links-large">
+                            <a href="https://www.instagram.com/dakhii26?igsh=YXJyN2k4YW96anQ=" target="_blank" class="social-link-large instagram">
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://dakhii26programer.blogspot.com/?m=1" target="_blank" class="social-link-large blogger">
+                                <i class="fab fa-blogger-b"></i>
+                                <span>Blog</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/akhilesh-dwivedi-559873310/" target="_blank" class="social-link-large linkedin">
+                                <i class="fab fa-linkedin-in"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper" data-aos="fade-left">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" rows="4" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="footer-left">
+                    <p>&copy; 2024 Akhilesh Dwivedi. All rights reserved.</p>
+                </div>
+
+                <div class="footer-center">
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/dakhii26?igsh=YXJyN2k4YW96anQ=" target="_blank" class="footer-social">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://dakhii26programer.blogspot.com/?m=1" target="_blank" class="footer-social">
+                            <i class="fab fa-blogger-b"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/akhilesh-dwivedi-559873310/" target="_blank" class="footer-social">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-right text-right">
+                    <p class="mb-0">Designed by <a href="https://www.linkedin.com/in/sachin-mishra-7508401b1/" target="_blank">Sachin Mishra</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:scale-110 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
